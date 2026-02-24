@@ -1,47 +1,168 @@
-# Svelte + TS + Vite
+# Legal Draft
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+**Git-like version control for legal documents, with lawyer-friendly terminology.**
 
-## Recommended IDE Setup
+## Inspiration
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+> "The advancement of legal AI agents is massively hamstrung by the lack of a Git-like workflow for legal docs. Even if AI companies were to build one, there is a lot of education work to do in order to get lawyers familiarized with concepts like forking, merging and worktrees"
+>
+> — [@scottastevenson](https://x.com/scottastevenson/status/2025634431038349373)
 
-## Need an official Svelte framework?
+## The Problem
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+Legal professionals need version control but Git's terminology is foreign to them. Terms like "commit," "branch," and "merge" don't translate to legal workflows. This tool bridges that gap by providing the same powerful version control concepts using language lawyers already understand.
 
-## Technical considerations
+## Terminology Mapping
 
-**Why use this over SvelteKit?**
+| Legal Draft | Git Equivalent | Description |
+|-------------|----------------|-------------|
+| **Matter** | Repository | A case or project containing documents |
+| **Document** | File | A legal document within a matter |
+| **Version** | Branch | Alternative drafts of a document |
+| **Revision** | Commit | A saved state of the document |
+| **Redline** | Diff | Compare two versions showing changes |
+| **Accept Changes** | Merge | Combine changes from one version to another |
+| **Competing Edits** | Conflict | When the same section was edited differently |
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+## Features
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+### Document Management
+- Organize documents by **Matter** (case/project)
+- Create multiple **Documents** within each matter
+- Track authorship and timestamps
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+### Version Control
+- **Save Revisions** with descriptive summaries
+- Track additions/deletions with word-level statistics
+- Browse complete revision history
+- Restore any previous revision
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+### Branching & Merging
+- Create **Versions** for alternative drafts (e.g., "Client Review", "Internal Draft")
+- Work on multiple versions simultaneously
+- **Accept Changes** to merge versions together
+- Automatic conflict detection for competing edits
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+### Redline Comparison
+- Side-by-side comparison view
+- Highlighted additions (green) and deletions (red)
+- Compare any two revisions
+- Statistics showing total changes
 
-**Why include `.vscode/extensions.json`?**
+### Data Persistence
+- Automatic save to browser localStorage
+- Data persists across sessions
+- Reset demo data option for testing
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+## Getting Started
 
-**Why enable `allowJs` in the TS template?**
+### Prerequisites
+- Node.js 18+
+- pnpm (recommended) or npm
 
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
+### Installation
 
-**Why is HMR not preserving my local component state?**
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/legal-writing-tool.git
+cd legal-writing-tool
 
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
+# Install dependencies
+pnpm install
 
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+# Start development server
+pnpm run dev
 ```
+
+Open http://localhost:5173 in your browser.
+
+### Quick Start
+
+1. **Create a Matter** - Click the `+` button next to "Matters" in the sidebar
+2. **Add a Document** - Click the `+` button next to "Documents"
+3. **Write Content** - Type in the editor area
+4. **Save a Revision** - Click "Save Revision" and describe your changes
+5. **Create a Version** - Click the "Versions" tab and create an alternative draft
+6. **Compare Revisions** - Click "Compare" in the History panel to redline two revisions
+
+## Project Structure
+
+```
+legal-writing-tool/
+├── src/
+│   ├── lib/
+│   │   ├── components/
+│   │   │   ├── DocumentEditor.svelte    # Main text editor
+│   │   │   ├── RedlineView.svelte       # Diff comparison view
+│   │   │   ├── Sidebar.svelte           # Navigation sidebar
+│   │   │   ├── VersionHistory.svelte    # Revision history panel
+│   │   │   └── VersionSelector.svelte   # Branch switching UI
+│   │   ├── services/
+│   │   │   └── versioning.ts            # Core version control logic
+│   │   ├── stores/
+│   │   │   └── document.svelte.ts       # Reactive state management
+│   │   └── types.ts                     # TypeScript type definitions
+│   ├── App.svelte                       # Main application component
+│   ├── app.css                          # Global styles
+│   └── main.ts                          # Application entry point
+├── CLAUDE.md                            # AI assistant instructions
+├── index.html                           # HTML entry point
+├── package.json                         # Dependencies
+└── vite.config.ts                       # Vite configuration
+```
+
+## Tech Stack
+
+- **[Svelte 5](https://svelte.dev/)** - Modern reactive UI framework with runes
+- **[Vite](https://vitejs.dev/)** - Fast build tool and dev server
+- **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
+- **LocalStorage** - Client-side data persistence
+
+## Architecture
+
+### State Management
+
+Uses Svelte 5 runes (`$state`, `$derived`, `$effect`) for reactive state management. The document store (`document.svelte.ts`) is a singleton class that:
+
+- Manages all application state
+- Automatically persists to localStorage
+- Provides derived state for current selections
+
+### Version Control Service
+
+The `versioning.ts` service implements Git-like operations:
+
+- `createDocument()` - Initialize a new document with main version
+- `saveRevision()` - Create a new revision (commit)
+- `createVersion()` - Branch off a new version
+- `generateRedline()` - Compute diff between revisions
+- `mergeVersions()` - Three-way merge with conflict detection
+- `getVersionHistory()` - Walk the revision tree
+
+### Diff Algorithm
+
+Uses a word-level Longest Common Subsequence (LCS) algorithm to generate redlines, similar to how legal redlining software works.
+
+## Future Enhancements
+
+- [ ] Rich text editing (bold, italic, headings)
+- [ ] Real-time collaboration
+- [ ] Cloud storage backend
+- [ ] PDF export with redlines
+- [ ] Review request workflow
+- [ ] Comment/annotation system
+- [ ] Document templates
+- [ ] Search across matters
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT License - see LICENSE file for details.
+
+## Acknowledgments
+
+- Inspired by [@scottastevenson's tweet](https://x.com/scottastevenson/status/2025634431038349373) on the need for Git-like workflows in legal tech
+- Built with [Claude Code](https://claude.com/claude-code)
