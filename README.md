@@ -64,7 +64,7 @@ Legal professionals need version control but Git's terminology is foreign to the
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/legal-writing-tool.git
+git clone https://github.com/m109-x/legal-writing-tool.git
 cd legal-writing-tool
 
 # Install dependencies
